@@ -1,0 +1,30 @@
+-- Minimal schema for Mini Khata Book
+CREATE DATABASE IF NOT EXISTS mini_khata CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE mini_khata;
+
+CREATE TABLE IF NOT EXISTS users (
+	id INT AUTO_INCREMENT PRIMARY KEY,
+	name VARCHAR(100) NOT NULL,
+	email VARCHAR(150) NOT NULL UNIQUE,
+	password VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS customers (
+	id INT AUTO_INCREMENT PRIMARY KEY,
+	userId INT NOT NULL,
+	name VARCHAR(120) NOT NULL,
+	phone VARCHAR(30) DEFAULT '' ,
+	address VARCHAR(255) DEFAULT '',
+	FOREIGN KEY (userId) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS transactions (
+	id INT AUTO_INCREMENT PRIMARY KEY,
+	customerId INT NOT NULL,
+	type ENUM('credit','payment') NOT NULL,
+	amount DECIMAL(10,2) NOT NULL,
+	date DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	FOREIGN KEY (customerId) REFERENCES customers(id) ON DELETE CASCADE,
+	INDEX idx_customer_date (customerId, date)
+);
+
