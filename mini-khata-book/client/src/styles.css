@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #ffffff;
+  --text: #1f2937;
+}
+
+.dark {
+  --bg: #0f172a;
+  --text: #f1f5f9;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: 'Work Sans', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.btn {
+  @apply rounded-3xl px-5 py-3 font-bold shadow-soft transition-transform active:scale-95;
+}
+.btn-primary { @apply bg-primary text-white hover:brightness-110; }
+.btn-outline { @apply border-2 border-primary text-primary bg-white hover:bg-accentYellow; }
+.card {
+  @apply rounded-3xl shadow-soft bg-secondary p-5;
+}
+
